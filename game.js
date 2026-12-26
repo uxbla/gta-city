@@ -82,7 +82,7 @@ const forward=new THREE.Vector3();
 function animate(){
  requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);
  if(state.drive&&state.car){
-  state.speed+=(state.gas?19:0)-(state.brake?30:0)-(state.gas?0:8)*dt;
+  state.speed+=(state.gas?19:0)*dt-(state.brake?30:0)*dt-(state.gas?0:8)*dt;
   state.speed=THREE.MathUtils.clamp(state.speed,-5,36);
   state.car.rotation.y-=state.moveX*dt*(.65+Math.abs(state.speed)*.025);
   forward.set(Math.sin(state.car.rotation.y),0,Math.cos(state.car.rotation.y));
